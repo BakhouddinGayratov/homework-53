@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Category detail</title>
+</head>
+<body>
+    <h2>{{ category.name }}</h2>
+
+    <p style="font-size: 14px">Books of Category: {{ category.name }}</p>
+    <ul>
+      {% for book in books %}
+        <li>{{ book.title }} - {{ book.author }}</li>
+      {% empty %}
+        <li>No books</li>
+      {% endfor %}
+    </ul>
+
+    <br>
+    <a href="{% url 'category_list' %}">Back to category list</a>
+
+
+
+</body>
+</html>
